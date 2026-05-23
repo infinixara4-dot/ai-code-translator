@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Translator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f0f23; color: #e0e0e0; min-height: 100vh; }
+        .hero { text-align: center; padding: 60px 20px 40px; background: linear-gradient(135deg, #1a1a3e 0%, #0f0f23 100%); }
+        .hero h1 { font-size: 2.5em; color: #7c3aed; margin-bottom: 12px; }
+        .hero p { font-size: 1.2em; color: #a0a0b0; max-width: 600px; margin: 0 auto; }
+        .badge { display: inline-block; background: #7c3aed33; color: #a78bfa; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-top: 16px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .languages { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 30px 0; }
+        .lang-card { background: #1a1a2e; border: 1px solid #2a2a4e; border-radius: 8px; padding: 16px; text-align: center; transition: border-color 0.2s; }
+        .lang-card:hover { border-color: #7c3aed; }
+        .lang-card .icon { font-size: 2em; margin-bottom: 8px; }
+        .lang-card .name { font-size: 0.9em; color: #a0a0b0; }
+        .demo { background: #1a1a2e; border: 1px solid #2a2a4e; border-radius: 12px; padding: 30px; margin: 30px 0; }
+        .demo h2 { color: #7c3aed; margin-bottom: 16px; }
+        .demo-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: start; }
+        .code-block { background: #0d0d1a; border: 1px solid #2a2a4e; border-radius: 8px; padding: 16px; font-family: 'Fira Code', monospace; font-size: 0.85em; line-height: 1.6; overflow-x: auto; }
+        .code-block .label { color: #7c3aed; font-size: 0.75em; text-transform: uppercase; margin-bottom: 8px; font-family: sans-serif; }
+        .arrow { color: #7c3aed; font-size: 2em; align-self: center; }
+        .features { margin: 40px 0; }
+        .features h2 { color: #7c3aed; margin-bottom: 20px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+        .feature { background: #1a1a2e; border: 1px solid #2a2a4e; border-radius: 8px; padding: 20px; }
+        .feature h3 { color: #e0e0e0; margin-bottom: 8px; font-size: 1em; }
+        .feature p { color: #808090; font-size: 0.9em; }
+        .cta { display: inline-block; background: #7c3aed; color: #fff; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 20px; }
+        .cta:hover { background: #6d28d9; }
+        footer { text-align: center; padding: 30px; color: #505060; font-size: 0.85em; }
+        @media (max-width: 600px) { .demo-grid { grid-template-columns: 1fr; } .arrow { transform: rotate(90deg); text-align: center; } }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🔄 AI Code Translator</h1>
+        <p>Translate code between 7 programming languages instantly using AI-powered understanding</p>
+        <span class="badge">Powered by MiMo V2.5 Pro</span>
+    </div>
+
+    <div class="container">
+        <div class="languages">
+            <div class="lang-card"><div class="icon">🐍</div><div class="name">Python</div></div>
+            <div class="lang-card"><div class="icon">📜</div><div class="name">JavaScript</div></div>
+            <div class="lang-card"><div class="icon">🔷</div><div class="name">TypeScript</div></div>
+            <div class="lang-card"><div class="icon">🐹</div><div class="name">Go</div></div>
+            <div class="lang-card"><div class="icon">🦀</div><div class="name">Rust</div></div>
+            <div class="lang-card"><div class="icon">☕</div><div class="name">Java</div></div>
+            <div class="lang-card"><div class="icon">⚡</div><div class="name">C++</div></div>
+        </div>
+
+        <div class="demo">
+            <h2>Translation Example</h2>
+            <div class="demo-grid">
+                <div class="code-block">
+                    <div class="label">Python (source)</div>
+                    <pre>def fibonacci(n):
+    if n <= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b</pre>
+                </div>
+                <div class="arrow">→</div>
+                <div class="code-block">
+                    <div class="label">Rust (translated)</div>
+                    <pre>fn fibonacci(n: u64) -> u64 {
+    if n <= 1 {
+        return n;
+    }
+    let (mut a, mut b) = (0u64, 1u64);
+    for _ in 2..=n {
+        let temp = b;
+        b = a + b;
+        a = temp;
+    }
+    b
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h3>🎯 Idiomatic Output</h3>
+                    <p>Generates natural, idiomatic code following target language conventions and best practices.</p>
+                </div>
+                <div class="feature">
+                    <h3>📁 Batch Translation</h3>
+                    <p>Translate entire directories at once. Perfect for migrating projects between languages.</p>
+                </div>
+                <div class="feature">
+                    <h3>🔍 Auto-Detection</h3>
+                    <p>Automatically detects source language from file extension and code patterns.</p>
+                </div>
+                <div class="feature">
+                    <h3>🧠 Context-Aware</h3>
+                    <p>Understands code semantics, preserves error handling, and maintains comments.</p>
+                </div>
+                <div class="feature">
+                    <h3>⚡ Any AI Backend</h3>
+                    <p>Works with MiMo, OpenAI, DeepSeek, or any OpenAI-compatible API endpoint.</p>
+                </div>
+                <div class="feature">
+                    <h3>🛡️ Type Safety</h3>
+                    <p>Adds proper type annotations when translating to typed languages like Rust or TypeScript.</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://github.com" class="cta">View Source on GitHub →</a>
+    </div>
+
+    <footer>Built with MiMo V2.5 Pro • AI Code Translator © 2026</footer>
+</body>
+</html>
